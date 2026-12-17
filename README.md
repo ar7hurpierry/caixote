@@ -1,12 +1,14 @@
 # Caixote
 
-Sistema desktop de gestão para distribuidores de hortifruti. Fiz para um galpão real que compra verdura direto do produtor e revende no Ceasa, e que até então controlava tudo numa planilha de Excel enorme. Hoje ele roda lá todo dia.
+**Electron · React · TypeScript · SQLite · Playwright**
+
+Sistema desktop de gestão para distribuidores de hortifruti. Fiz para o negócio do meu pai e do sócio dele, um galpão que compra verdura direto do produtor, classifica e revende no Ceasa. Antes, tudo era anotado em caderno. O programa nasceu como uma planilha, virou um app instalado no galpão e já passou por várias versões com eles usando.
 
 ![Painel do Caixote](imagens/painel.png)
 
 ## O problema
 
-Num distribuidor de hortifruti, cada carga tem uma conta própria: o produtor recebe por caixa, mas antes da venda entram frete por quilômetro, imposto, máquina, diária de funcionário, e parte das caixas rende ou se perde no caminho. Na planilha ninguém sabia de verdade qual verdura dava lucro, qual comprador estava devendo e qual produtor ainda não tinha sido pago.
+Num distribuidor de hortifruti, cada carga tem uma conta própria: o produtor recebe por caixa, mas antes da venda entram frete por quilômetro, imposto, máquina, diária de funcionário, e parte das caixas rende ou se perde no caminho. No caderno ninguém sabia de verdade qual verdura dava lucro, qual comprador estava devendo e qual produtor ainda não tinha sido pago.
 
 No Caixote, cada lançamento é uma compra com todas as despesas daquele lote e a venda do outro lado. A partir disso o programa monta o resto sozinho: lucro por dia, por mês, por verdura e por cliente, o que falta receber e o que falta pagar.
 
@@ -40,6 +42,6 @@ O instalador é NSIS em português, e o pacote `.appx` para a Microsoft Store j�
 
 ## Situação
 
-Versão 2.6.2, em uso diário. Estou preparando para oferecer a outros distribuidores, por isso o código-fonte é privado. Se você está avaliando meu trabalho e quer ver o código, me chame que eu libero o acesso.
+Versão 2.6.2, em uso no galpão. Estou preparando para oferecer a outros distribuidores, por isso o código-fonte é privado. Se você está avaliando meu trabalho e quer ver o código, me chame que eu libero o acesso.
 
 Arthur Pierry Costa · Ciência da Computação, Centro Universitário Dom Helder Câmara (BH) · arthurpierry78@gmail.com
