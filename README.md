@@ -1,0 +1,45 @@
+# Caixote
+
+Sistema desktop de gestão para distribuidores de hortifruti. Fiz para um galpão real que compra verdura direto do produtor e revende no Ceasa, e que até então controlava tudo numa planilha de Excel enorme. Hoje ele roda lá todo dia.
+
+![Painel do Caixote](imagens/painel.png)
+
+## O problema
+
+Num distribuidor de hortifruti, cada carga tem uma conta própria: o produtor recebe por caixa, mas antes da venda entram frete por quilômetro, imposto, máquina, diária de funcionário, e parte das caixas rende ou se perde no caminho. Na planilha ninguém sabia de verdade qual verdura dava lucro, qual comprador estava devendo e qual produtor ainda não tinha sido pago.
+
+No Caixote, cada lançamento é uma compra com todas as despesas daquele lote e a venda do outro lado. A partir disso o programa monta o resto sozinho: lucro por dia, por mês, por verdura e por cliente, o que falta receber e o que falta pagar.
+
+![Lançamentos do mês](imagens/lancamentos.png)
+
+## O que ele faz
+
+Além dos lançamentos e do painel, tem a tela de despesas, que separa o custo de cada lote dos gastos do galpão (energia, combustível, manutenção). Tem contas a pagar com aviso do Windows nos dias antes do vencimento, empurrando para o próximo dia útil quando cai em fim de semana ou feriado. Tem controle de funcionários e pagamentos, cadastro de produtores, clientes, verduras e veículos, e cotações do dia da CeasaMinas e do Ceasa-PR, puxadas do portal da Conab.
+
+Os relatórios saem prontos para imprimir ou salvar em PDF: extrato de vendas para o comprador e um relatório interno de resultado, com filtro por período, cliente, produtor, verdura e classificação. Também dá para exportar tudo para Excel.
+
+| | |
+|---|---|
+| ![Despesas](imagens/despesas.png) | ![Relatórios](imagens/relatorios.png) |
+
+*As telas acima usam um banco de dados fictício, gerado para testes. Nenhum dado real de cliente aparece aqui.*
+
+## Como foi feito
+
+Electron com React 19, TypeScript e Tailwind 4 na interface. O banco é SQLite rodando via sql.js dentro do processo principal do Electron, gravado em disco de forma atômica (escreve num arquivo temporário e troca), com um backup por dia. Gráficos com Recharts, componentes acessíveis com Radix.
+
+Algumas decisões que valeram a pena:
+
+Os dados ficam em `AppData`, fora do OneDrive e da proteção contra ransomware do Windows, que bloqueavam a gravação em algumas máquinas. Na versão empacotada para a Microsoft Store isso muda, porque a loja apaga o `AppData` do pacote ao desinstalar; o programa detecta que está rodando pela loja e usa outra pasta, copiando os dados da versão antiga na primeira abertura.
+
+Para testar desempenho sem usar dados do cliente, escrevi um gerador de banco fictício que cria quatro anos de movimento (mais de 7 mil lançamentos) e scripts que medem o tempo de cada tela e conferem o layout em nove tamanhos de janela, do notebook pequeno ao monitor grande.
+
+Os testes de ponta a ponta usam Playwright controlando o próprio Electron, com axe-core para checar acessibilidade. As regras de vencimento e dias úteis têm testes unitários próprios, porque erro ali vira multa.
+
+O instalador é NSIS em português, e o pacote `.appx` para a Microsoft Store já está pronto (é o caminho para o Windows não mostrar o aviso de "fornecedor desconhecido" sem pagar certificado).
+
+## Situação
+
+Versão 2.6.2, em uso diário. Estou preparando para oferecer a outros distribuidores, por isso o código-fonte é privado. Se você está avaliando meu trabalho e quer ver o código, me chame que eu libero o acesso.
+
+Arthur Pierry Costa · Ciência da Computação, Centro Universitário Dom Helder Câmara (BH) · arthurpierry78@gmail.com
