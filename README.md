@@ -18,6 +18,8 @@ No Caixote, cada lançamento é uma compra com todas as despesas daquele lote e 
 
 Além dos lançamentos e do painel, tem a tela de despesas, que separa o custo de cada lote dos gastos do galpão (energia, combustível, manutenção). Tem contas a pagar com aviso do Windows nos dias antes do vencimento, empurrando para o próximo dia útil quando cai em fim de semana ou feriado. Tem controle de funcionários e pagamentos, cadastro de produtores, clientes, verduras e veículos, e cotações do dia da CeasaMinas e do Ceasa-PR, puxadas do portal da Conab.
 
+Um mesmo lote pode ser vendido para vários compradores, cada um com suas caixas, seu preço e seu recebimento, e o lançamento mostra quando só parte foi recebida. Dá para anexar o comprovante de cada pagamento, como a foto do vale, do cheque ou do Pix, inclusive colando com Ctrl+V.
+
 Os relatórios saem prontos para imprimir ou salvar em PDF: extrato de vendas para o comprador e um relatório interno de resultado, com filtro por período, cliente, produtor, verdura e classificação. Também dá para exportar tudo para Excel.
 
 | | |
@@ -28,11 +30,13 @@ Os relatórios saem prontos para imprimir ou salvar em PDF: extrato de vendas pa
 
 ## Como foi feito
 
-Electron com React 19, TypeScript e Tailwind 4 na interface. O banco é SQLite rodando via sql.js dentro do processo principal do Electron, gravado em disco de forma atômica (escreve num arquivo temporário e troca), com um backup por dia. Gráficos com Recharts, componentes acessíveis com Radix.
+Electron com React 19, TypeScript e Tailwind 4 na interface. O banco é SQLite rodando via sql.js dentro do processo principal do Electron, gravado em disco de forma atômica (escreve num arquivo temporário e troca), com um backup por dia. Se o arquivo de dados for danificado, por falta de energia no meio de uma gravação, por exemplo, o programa oferece a cópia de segurança mais recente que abre inteira e guarda o arquivo com defeito em vez de apagar. Gráficos com Recharts, componentes acessíveis com Radix.
 
 Algumas decisões que valeram a pena:
 
 Os dados ficam em `AppData`, fora do OneDrive e da proteção contra ransomware do Windows, que bloqueavam a gravação em algumas máquinas. Na versão empacotada para a Microsoft Store isso muda, porque a loja apaga o `AppData` do pacote ao desinstalar; o programa detecta que está rodando pela loja e usa outra pasta, copiando os dados da versão antiga na primeira abertura.
+
+Os comprovantes ficam numa pasta ao lado do banco, e não dentro dele, porque o banco é gravado inteiro a cada alteração. No banco vai só o registro de cada arquivo.
 
 Para testar desempenho sem usar dados do cliente, escrevi um gerador de banco fictício que cria quatro anos de movimento (mais de 7 mil lançamentos) e scripts que medem o tempo de cada tela e conferem o layout em nove tamanhos de janela, do notebook pequeno ao monitor grande.
 
@@ -42,6 +46,6 @@ O instalador é NSIS em português, e o pacote `.appx` para a Microsoft Store j�
 
 ## Situação
 
-Versão 2.6.2, em uso no galpão. Estou preparando para oferecer a outros distribuidores, por isso o código-fonte é privado. Se você está avaliando meu trabalho e quer ver o código, me chame que eu libero o acesso.
+Versão 2.10.0, em uso no galpão. Estou preparando para oferecer a outros distribuidores, por isso o código-fonte é privado. Se você está avaliando meu trabalho e quer ver o código, me chame que eu libero o acesso.
 
 Arthur Pierry Costa · Ciência da Computação, Centro Universitário Dom Helder Câmara (BH) · arthurpierry78@gmail.com
