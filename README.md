@@ -16,11 +16,15 @@ No Caixote, cada lançamento é uma compra com todas as despesas daquele lote e 
 
 ## O que ele faz
 
-Além dos lançamentos e do painel, tem a tela de despesas, que separa o custo de cada lote dos gastos do galpão (energia, combustível, manutenção). Tem contas a pagar com aviso do Windows nos dias antes do vencimento, empurrando para o próximo dia útil quando cai em fim de semana ou feriado. Tem controle de funcionários e pagamentos, cadastro de produtores, clientes, verduras e veículos, e cotações do dia da CeasaMinas e do Ceasa-PR, puxadas do portal da Conab.
+Além dos lançamentos e do painel, tem a tela de despesas, que separa o custo de cada lote dos gastos do galpão (energia, combustível, manutenção). Tem contas a pagar com aviso do Windows nos dias antes do vencimento, empurrando para o próximo dia útil quando cai em fim de semana ou feriado. Tem controle de funcionários e pagamentos, cadastro de produtores, clientes, verduras e veículos.
+
+A tela de estoque mostra o que vender primeiro, pela validade de cada lote, e controla as caixas retornáveis: quantas estão vazias, com mercadoria, na estrada ou com um cliente, e de quem é cada uma. Quando um caminhão volta, a conferência pede de onde vieram as caixas e só grava se a soma fechar. O que chega a mais fica separado até alguém identificar.
+
+As entregas têm destino, paradas e frete próprio ou contratado, com o que falta pagar ao transportador. O planejamento de compra diz até quanto dá para pagar ao produtor e estima quanto comprar, a partir do histórico. A tela de mercado reúne preços de referência da CeasaMinas e da Conab, ou de uma planilha, e nunca muda um preço já registrado.
 
 Um mesmo lote pode ser vendido para vários compradores, cada um com suas caixas, seu preço e seu recebimento, e o lançamento mostra quando só parte foi recebida. Dá para anexar o comprovante de cada pagamento, como a foto do vale, do cheque ou do Pix, inclusive colando com Ctrl+V.
 
-Os relatórios saem prontos para imprimir ou salvar em PDF: extrato de vendas para o comprador e um relatório interno de resultado, com filtro por período, cliente, produtor, verdura e classificação. Também dá para exportar tudo para Excel.
+Os relatórios saem prontos para imprimir ou salvar em PDF: extrato de vendas para o comprador e um relatório interno de resultado, além do resultado de cada cliente, com filtro por período, cliente, produtor, verdura e classificação. Também dá para exportar tudo para Excel.
 
 | | |
 |---|---|
@@ -38,6 +42,10 @@ Os dados ficam em `AppData`, fora do OneDrive e da proteção contra ransomware 
 
 Os comprovantes ficam numa pasta ao lado do banco, e não dentro dele, porque o banco é gravado inteiro a cada alteração. No banco vai só o registro de cada arquivo.
 
+O saldo das caixas é calculado pelo conjunto dos registros, e não pela ordem em que foram digitados: lançar a venda antes ou depois da viagem dá o mesmo resultado. Um registro que tiraria de um lugar mais caixas do que há não é gravado, e o que não fecha aparece com nome em vez de virar um número negativo. Os testes comparam milhares de históricos sorteados com uma segunda conta, escrita à parte.
+
+Os custos podem ser digitados no total, por caixa ou por quilômetro. Trocar de um para outro converte o valor, e o que foi combinado continua guardado, para que nenhuma troca mude um centavo.
+
 Para testar desempenho sem usar dados do cliente, escrevi um gerador de banco fictício que cria quatro anos de movimento (mais de 7 mil lançamentos) e scripts que medem o tempo de cada tela e conferem o layout em nove tamanhos de janela, do notebook pequeno ao monitor grande.
 
 Os testes de ponta a ponta usam Playwright controlando o próprio Electron, com axe-core para checar acessibilidade. As regras de vencimento e dias úteis têm testes unitários próprios, porque erro ali vira multa.
@@ -46,6 +54,6 @@ O instalador é NSIS em português, e o pacote `.appx` para a Microsoft Store j�
 
 ## Situação
 
-Versão 2.10.0, em uso no galpão. Estou preparando para oferecer a outros distribuidores, por isso o código-fonte é privado. Se você está avaliando meu trabalho e quer ver o código, me chame que eu libero o acesso.
+Versão atual: 2.11.3. O programa está em uso no galpão. Estou preparando para oferecer a outros distribuidores, por isso o código-fonte é privado. Se você está avaliando meu trabalho e quer ver o código, me chame que eu libero o acesso.
 
 Arthur Pierry Costa · Ciência da Computação, Centro Universitário Dom Helder Câmara (BH) · arthurpierry78@gmail.com
